@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf7ef">
+  <title>Tandoor &amp; Thyme | Indian Kitchen</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #25251f;
+      --muted: #6f6b61;
+      --paper: #fbf7ef;
+      --white: #fffdf8;
+      --saffron: #d65b2d;
+      --saffron-dark: #ad3f1d;
+      --green: #314d3d;
+      --green-light: #e8eee6;
+      --line: #e8dfd1;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.2rem;
+      border: 1px solid var(--saffron);
+      border-radius: 999px;
+      color: #fff;
+      background: var(--saffron);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    button:hover,
+    .button:hover {
+      transform: translateY(-1px);
+      background: var(--saffron-dark);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #e8a84a;
+      outline-offset: 3px;
+    }
+
+    .button-outline {
+      color: var(--green);
+      background: transparent;
+      border-color: var(--green);
+    }
+
+    .button-outline:hover {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .announcement {
+      padding: 0.45rem 1rem;
+      color: #fff;
+      background: var(--green);
+      font-size: 0.82rem;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.8rem max(5vw, calc((100vw - 1180px) / 2));
+      border-bottom: 1px solid rgba(75, 58, 38, 0.1);
+      background: rgba(251, 247, 239, 0.96);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-decoration: none;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(0.7rem, 2vw, 1.6rem);
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-links a:not(.button):hover {
+      color: var(--saffron-dark);
+    }
+
+    .nav-links .button {
+      min-height: 40px;
+      padding: 0.45rem 1rem;
+    }
+
+    .hero {
+      display: grid;
+      max-width: 1280px;
+      min-height: 590px;
+      grid-template-columns: 1fr 0.9fr;
+      align-items: center;
+      gap: clamp(2rem, 7vw, 6rem);
+      margin: 0 auto;
+      padding: 5rem max(5vw, 2rem);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.8rem;
+      color: var(--saffron-dark);
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    .dish-name {
+      font-family: var(--serif);
+      font-weight: 500;
+    }
+
+    h1 {
+      max-width: 620px;
+      margin-bottom: 1.2rem;
+      font-size: clamp(3rem, 6vw, 5.6rem);
+      letter-spacing: -0.055em;
+      line-height: 0.99;
+    }
+
+    h1 em {
+      color: var(--saffron);
+      font-weight: 500;
+    }
+
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 510px;
+      margin-bottom: 1.7rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 400px;
+      overflow: hidden;
+      border-radius: 48% 48% 1.5rem 1.5rem;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(234, 186, 108, 0.72), transparent 34%),
+        linear-gradient(145deg, #a84629, #e49a50 52%, #68784d);
+      box-shadow: 0 26px 65px rgba(89, 49, 26, 0.18);
+    }
+
+    .hero-art img {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      object-fit: cover;
+      mix-blend-mode: multiply;
+      opacity: 0.84;
+    }
+
+    .hero-stamp {
+      position: absolute;
+      right: 1.2rem;
+      bottom: 1.2rem;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      font-family: var(--serif);
+      font-size: 1rem;
+      line-height: 1.25;
+      text-align: center;
+      transform: rotate(8deg);
+    }
+
+    .section {
+      padding: 5.5rem max(5vw, calc((100vw - 1120px) / 2));
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 0.65rem;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+    }
+
+    .section-heading > p:last-child {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .menu-section {
+      background: var(--white);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .menu-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #fff;
+    }
+
+    .dish-name {
+      margin-bottom: 0.25rem;
+      font-size: 1.35rem;
+    }
+
+    .dish-description {
+      margin-bottom: 0.55rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      color: var(--green);
+      background: var(--green-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .price {
+      flex: 0 0 auto;
+      color: var(--saffron-dark);
+      font-weight: 800;
+    }
+
+    .menu-note {
+      margin: 1.3rem 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .service-card {
+      padding: 1.5rem;
+      border-radius: 1rem;
+      background: var(--green-light);
+    }
+
+    .service-icon {
+      margin-bottom: 0.5rem;
+      color: var(--saffron-dark);
+      font-size: 1.65rem;
+    }
+
+    .service-card h3,
+    .team-card h3 {
+      margin-bottom: 0.4rem;
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+    }
+
+    .service-card p,
+    .team-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .order-section {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .order-section .eyebrow {
+      color: #f0b765;
+    }
+
+    .order-section .section-heading > p:last-child {
+      color: #d8e0d7;
+    }
+
+    .order-layout {
+      display: grid;
+      max-width: 960px;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 2rem;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .order-aside {
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.23);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .order-aside h3 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 500;
+    }
+
+    .order-aside p {
+      color: #d8e0d7;
+    }
+
+    .form-card {
+      padding: clamp(1.2rem, 3vw, 2rem);
+      border-radius: 1rem;
+      color: var(--ink);
+      background: var(--white);
+      box-shadow: 0 20px 50px rgba(20, 32, 24, 0.13);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #d8d1c5;
+      border-radius: 0.55rem;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .form-card button {
+      margin-top: 1rem;
+    }
+
+    .form-notice {
+      margin: 1rem 0 0;
+      padding: 0.8rem;
+      border-radius: 0.6rem;
+      color: var(--green);
+      background: var(--green-light);
+      font-size: 0.9rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .info-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      color: #fff;
+      background: #b94d2b;
+    }
+
+    .info-band h2 {
+      max-width: 460px;
+    }
+
+    .info-band p {
+      max-width: 520px;
+      margin-bottom: 0;
+      color: #ffebe0;
+    }
+
+    .hours-card {
+      padding: 1.6rem;
+      border-radius: 1rem;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .hours-card h3 {
+      margin-bottom: 0.75rem;
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .hours-row:last-child {
+      border-bottom: 0;
+    }
+
+    .team-section {
+      background: var(--white);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .team-card {
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+    }
+
+    .team-card .role {
+      display: block;
+      margin-bottom: 0.45rem;
+      color: var(--saffron-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .team-cta {
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .booking-section {
+      background:
+        radial-gradient(ellipse at 8% 95%, rgba(226, 190, 129, 0.18), transparent 35%),
+        var(--paper);
+    }
+
+    .booking-section .form-card {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .site-footer {
+      padding: 2.2rem max(5vw, calc((100vw - 1120px) / 2));
+      color: #e8eee6;
+      background: #24372c;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-content p {
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-small {
+      max-width: 470px;
+      color: #bfcbbf;
+      font-size: 0.78rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .site-header {
+        position: static;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        min-height: unset;
+        grid-template-columns: 1fr;
+        padding-top: 3.5rem;
+      }
+
+      .hero-art {
+        min-height: 330px;
+        border-radius: 10rem 10rem 1.2rem 1.2rem;
+      }
+
+      .hero-art img {
+        min-height: 330px;
+      }
+
+      .order-layout,
+      .info-band {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+
+      .menu-grid,
+      .services-grid,
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full {
+        grid-column: auto;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Fresh from our kitchen, made with love and a little bit of spice.</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Tandoor and Thyme home">
+      Tandoor &amp; Thyme
+      <span>Indian Kitchen</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#services">Services</a>
+      <a href="#hours">Hours</a>
+      <a href="#team">Our team</a>
+      <a class="button" href="#booking">Book an event</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">A little taste of India</p>
+        <h1>Good food.<br><em>Good company.</em></h1>
+        <p>Gather around for vibrant regional flavors, slow-simmered curries, and fresh-from-the-tandoor favorites.</p>
+        <div class="hero-actions">
+          <a class="button" href="#order">Order your favorites</a>
+          <a class="button button-outline" href="#menu">Explore the menu</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="A table filled with Indian dishes">
+        <img
+          src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+          alt="Colorful Indian curry served with rice and fresh herbs"
+        >
+        <div class="hero-stamp" aria-hidden="true">Made fresh<br>every day</div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">From our kitchen</p>
+        <h2>House favorites</h2>
+        <p>Comforting classics and bright, seasonal plates. Every curry comes with basmati rice.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div>
+            <h3 class="dish-name">Butter Chicken</h3>
+            <p class="dish-description">Tandoor-roasted chicken in a silky tomato and fenugreek sauce.</p>
+            <span class="tag">Guest favorite</span>
+          </div>
+          <span class="price">$18</span>
+        </article>
+        <article class="menu-card">
+          <div>
+            <h3 class="dish-name">Paneer Tikka Masala</h3>
+            <p class="dish-description">Charred paneer and peppers in a gently spiced masala.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <span class="price">$16</span>
+        </article>
+        <article class="menu-card">
+          <div>
+            <h3 class="dish-name">Hyderabadi Biryani</h3>
+            <p class="dish-description">Fragrant basmati, warming spices, crispy onions, and herbs.</p>
+            <span class="tag">Gluten-free</span>
+          </div>
+          <span class="price">$19</span>
+        </article>
+        <article class="menu-card">
+          <div>
+            <h3 class="dish-name">Chana Masala</h3>
+            <p class="dish-description">Chickpeas simmered with tomato, ginger, and toasted spices.</p>
+            <span class="tag">Vegan</span>
+          </div>
+          <span class="price">$15</span>
+        </article>
+      </div>
+      <p class="menu-note">Ask us about today's specials and let our team know about any allergies.</p>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading">
+        <p class="eyebrow">Here for every occasion</p>
+        <h2>More ways to gather</h2>
+        <p>Enjoy a relaxed meal with us or bring the flavors of Tandoor &amp; Thyme to your celebration.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">✦</div>
+          <h3>Dine in &amp; takeout</h3>
+          <p>Settle in for a cozy dinner or order your favorites to enjoy at home.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">✦</div>
+          <h3>Catering</h3>
+          <p>Shareable Indian favorites, thoughtfully prepared for office lunches and family gatherings.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">✦</div>
+          <h3>Private events</h3>
+          <p>Make birthdays, anniversaries, and special milestones memorable around our table.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <div class="section-heading">
+        <p class="eyebrow">Take a little joy to go</p>
+        <h2>Start an order</h2>
+        <p>Choose a house favorite and tell us how you'd like to enjoy it.</p>
+      </div>
+      <div class="order-layout">
+        <aside class="order-aside">
+          <h3>Made fresh to order</h3>
+          <p>Need help with a large order or have a food allergy? Call us at <a href="tel:+15550142728">(555) 014-2728</a> and our team will be happy to help.</p>
+          <p><strong>Pickup:</strong> usually ready in 25–35 minutes.</p>
+          <p><strong>Delivery:</strong> available within our neighborhood.</p>
+        </aside>
+        <form class="form-card" id="order-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="order-name">Your name</label>
+              <input id="order-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="order-phone">Phone</label>
+              <input id="order-phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="order-dish">Choose a dish</label>
+              <select id="order-dish" name="dish" required>
+                <option value="">Select a favorite</option>
+                <option value="Butter Chicken">Butter Chicken — $18</option>
+                <option value="Paneer Tikka Masala">Paneer Tikka Masala — $16</option>
+                <option value="Hyderabadi Biryani">Hyderabadi Biryani — $19</option>
+                <option value="Chana Masala">Chana Masala — $15</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="order-quantity">Quantity</label>
+              <input id="order-quantity" name="quantity" type="number" min="1" max="20" value="1" required>
+            </div>
+            <div class="field field-full">
+              <label for="order-method">Pickup or delivery</label>
+              <select id="order-method" name="method" required>
+                <option value="Pickup">Pickup</option>
+                <option value="Delivery">Delivery</option>
+              </select>
+            </div>
+            <div class="field field-full" id="address-field" hidden>
+              <label for="order-address">Delivery address</label>
+              <input id="order-address" name="address" autocomplete="street-address">
+            </div>
+            <div class="field field-full">
+              <label for="order-notes">Special requests (optional)</label>
+              <textarea id="order-notes" name="notes" placeholder="Spice preference or allergy note"></textarea>
+            </div>
+          </div>
+          <button type="submit">Review order request</button>
+          <p class="form-notice" id="order-notice" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section info-band" id="hours">
+      <div>
+        <p class="eyebrow">Come on in</p>
+        <h2>Your table is waiting.</h2>
+        <p>Find us at 214 Market Street, Springfield. Walk-ins are always welcome; give us a call for larger groups.</p>
+      </div>
+      <div class="hours-card">
+        <h3>Hours</h3>
+        <div class="hours-row"><span>Monday–Thursday</span><strong>11:30 am–9 pm</strong></div>
+        <div class="hours-row"><span>Friday–Saturday</span><strong>11:30 am–10 pm</strong></div>
+        <div class="hours-row"><span>Sunday</span><strong>12 pm–8 pm</strong></div>
+        <div class="hours-row"><span>Lunch</span><strong>Daily until 3 pm</strong></div>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team">
+      <div class="section-heading">
+        <p class="eyebrow">The people behind the plates</p>
+        <h2>A team that feels like family</h2>
+        <p>Our kitchen and hospitality crew bring care, craft, and a warm welcome to every service.</p>
+      </div>
+      <div class="team-grid">
+        <article class="team-card">
+          <span class="role">Kitchen</span>
+          <h3>Chefs &amp; prep cooks</h3>
+          <p>Building flavor from scratch, tending the tandoor, and keeping every plate fresh.</p>
+        </article>
+        <article class="team-card">
+          <span class="role">Front of house</span>
+          <h3>Hosts &amp; servers</h3>
+          <p>Making guests feel at home and helping everyone find a new favorite.</p>
+        </article>
+        <article class="team-card">
+          <span class="role">Gatherings</span>
+          <h3>Catering &amp; events</h3>
+          <p>Taking care of the details, from menu planning to the last plate of the party.</p>
+        </article>
+      </div>
+      <p class="team-cta">Like working with good people and good food? <a href="mailto:careers@tandoorandthyme.example">Ask us about joining the team</a>.</p>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="section-heading">
+        <p class="eyebrow">Celebrate together</p>
+        <h2>Book your gathering</h2>
+        <p>Share a few details and our events team can help plan a delicious get-together.</p>
+      </div>
+      <form class="form-card" id="booking-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="booking-name">Your name</label>
+            <input id="booking-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="booking-email">Email</label>
+            <input id="booking-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="booking-date">Preferred date</label>
+            <input id="booking-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="booking-guests">Number of guests</label>
+            <input id="booking-guests" name="guests" type="number" min="2" max="100" required>
+          </div>
+          <div class="field field-full">
+            <label for="booking-type">What are you celebrating?</label>
+            <select id="booking-type" name="event" required>
+              <option value="">Choose an occasion</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Family gathering</option>
+              <option>Work event</option>
+              <option>Other celebration</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="booking-notes">Anything else we should know? (optional)</label>
+            <textarea id="booking-notes" name="notes" placeholder="Preferred time, menu ideas, or accessibility needs"></textarea>
+          </div>
+        </div>
+        <button type="submit">Send event request</button>
+        <p class="form-notice" id="booking-notice" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div>
+        <p class="brand">Tandoor &amp; Thyme</p>
+        <p>214 Market Street, Springfield · <a href="tel:+15550142728">(555) 014-2728</a></p>
+        <p class="footer-small">Demo website: order and event forms show a local confirmation only. Connect them to a restaurant ordering or booking service to receive submissions.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#menu">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#booking">Events</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const orderForm = document.querySelector("#order-form");
+    const orderMethod = document.querySelector("#order-method");
+    const addressField = document.querySelector("#address-field");
+    const addressInput = document.querySelector("#order-address");
+    const bookingDate = document.querySelector("#booking-date");
+
+    orderMethod.addEventListener("change", () => {
+      const needsAddress = orderMethod.value === "Delivery";
+      addressField.hidden = !needsAddress;
+      addressInput.required = needsAddress;
+    });
+
+    orderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const order = new FormData(orderForm);
+      const notice = document.querySelector("#order-notice");
+      const deliveryText = order.get("method") === "Delivery"
+        ? ` for delivery to ${order.get("address")}`
+        : " for pickup";
+
+      notice.textContent = `Thanks, ${order.get("name")}! Your request for ${order.get("quantity")} × ${order.get("dish")}${deliveryText} is ready. This demo has not sent it to the restaurant.`;
+      notice.hidden = false;
+    });
+
+    bookingDate.min = new Date().toISOString().split("T")[0];
+    document.querySelector("#booking-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const booking = new FormData(event.currentTarget);
+      const notice = document.querySelector("#booking-notice");
+
+      notice.textContent = `Thanks, ${booking.get("name")}! Your ${booking.get("event").toLowerCase()} request for ${booking.get("guests")} guests on ${booking.get("date")} is ready. This demo has not sent it to the restaurant.`;
+      notice.hidden = false;
+    });
+  </script>
+</body>
+</html>
